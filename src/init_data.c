@@ -33,8 +33,8 @@ void	init_data_mandelbrot(t_data *data)
 	data->cy = 0;
 	data->offset_x = 0;
 	data->offset_y = 0;
-	if (data->n_mandelbrot == 0)
-		data->n_mandelbrot = 2;
+	if (data->n == 0)
+		data->n = 2;
 }
 
 void	init_data(t_data *data)

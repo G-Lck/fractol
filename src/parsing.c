@@ -98,8 +98,8 @@ int	parse_mandelbrot_params(int argc, char **argv, t_data *data)
 			ft_printf("Error: Power must be between 2 and 9, got: %d\n", n);
 			return (EXIT_FAILURE);
 		}
-		data->n_mandelbrot = n;
-		ft_printf("Using Multibrot with power n=%d\n", data->n_mandelbrot);
+		data->n = n;
+		ft_printf("Using Multibrot with power n=%d\n", data->n);
 	}
 	return (EXIT_SUCCESS);
 }

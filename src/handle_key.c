@@ -70,10 +70,10 @@ void	handle_cx_cy_n_keys(int keycode, t_data *data)
 		data->cy += JULIA_STEP;
 	if (keycode == KEY_4)
 		data->cy -= JULIA_STEP;
-	if (keycode == KEY_Q && data->n_mandelbrot > 2)
-		data->n_mandelbrot -= 1;
-	if (keycode == KEY_W && data->n_mandelbrot < 10)
-		data->n_mandelbrot += 1;
+	if (keycode == KEY_Q && data->n > 2)
+		data->n -= 1;
+	if (keycode == KEY_W && data->n < 10)
+		data->n += 1;
 }
 
 void	handle_theme_keys(int keycode, t_data *data)

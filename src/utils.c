@@ -27,7 +27,7 @@ void	memset_t_data(t_data *data)
 	data->scale = 0.0f;
 	data->cx = 0.0f;
 	data->cy = 0.0f;
-	data->n = 0.0f;
+	data->n = 0;
 	data->theme = NULL;
 	data->color_red = 0.1f;
 	data->color_green = 0.6f;

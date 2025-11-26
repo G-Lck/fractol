@@ -81,11 +81,11 @@ int	mandelbrot(t_data *data, float cx, float cy)
 	zy = 0;
 	cx = cx / 1000;
 	cy = cy / 1000;
-	if (data->n_mandelbrot == 2 && inside_main_bulbs(cx, cy))
+	if (data->n == 2 && inside_main_bulbs(cx, cy))
 		return (choose_theme(data, MAX_ITER, 0));
 	while (zx * zx + zy * zy < pow(RADIUS, 2) && iteration < MAX_ITER)
 	{
-		power_calculation(&zx, &zy, data->n_mandelbrot);
+		power_calculation(&zx, &zy, data->n);
 		zx += cx;
 		zy += cy;
 		iteration = iteration + 1;

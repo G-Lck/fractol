@@ -20,7 +20,9 @@ int	main(int argc, char **argv)
 		return (EXIT_FAILURE);
 	memset_t_data(&data);
 	if (init_mlx(&data) != EXIT_SUCCESS)
+	{
 		return (EXIT_FAILURE);
+	}
 	data.fractal = argv[1];
 	if (parse_julia_params(argc, argv, &data) != EXIT_SUCCESS
 		|| parse_mandelbrot_params(argc, argv, &data) != EXIT_SUCCESS)

@@ -42,8 +42,7 @@ typedef struct s_data
 	float	scale;
 	float	cx;
 	float	cy;
-	float	n;
-	int		n_mandelbrot;
+	int		n;
 	char	*theme;
 	float	color_red;
 	float	color_green;
