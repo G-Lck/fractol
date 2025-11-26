@@ -64,24 +64,27 @@ int	is_valid_float(const char *str)
 {
 	int	i;
 	int	has_dot;
-	int	has_digit;
 
 	i = 0;
 	has_dot = 0;
-	has_digit = 0;
 	if (str[i] == '+' || str[i] == '-')
 		i++;
+
 	while (str[i])
 	{
-		if (str[i] >= '0' && str[i] <= '9')
-			has_digit = 1;
-		else if (str[i] == '.' && !has_dot)
-			has_dot = 1;
-		else
-			return (0);
+		if ((str[i] < '0' || str[i] > '9') && str[i] != '.')
+		{
+			ft_printf("char: %c\n", str[i]);
+			return (1);
+		}
 		i++;
 	}
-	return (has_digit);
+	i = 0;
+	while (str[i++] == '.')
+		has_dot += 1;
+	if (has_dot > 1)
+		return (1);
+	return (0);
 }
 
 double	ft_atof(const char *str)
