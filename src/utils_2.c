@@ -69,13 +69,12 @@ int	is_valid_float(const char *str)
 	has_dot = 0;
 	if (str[i] == '+' || str[i] == '-')
 		i++;
-
 	while (str[i])
 	{
 		if ((str[i] < '0' || str[i] > '9') && str[i] != '.')
 		{
 			ft_printf("char: %c\n", str[i]);
-			return (1);
+			return (0);
 		}
 		i++;
 	}
@@ -83,8 +82,8 @@ int	is_valid_float(const char *str)
 	while (str[i++] == '.')
 		has_dot += 1;
 	if (has_dot > 1)
-		return (1);
-	return (0);
+		return (0);
+	return (1);
 }
 
 double	ft_atof(const char *str)

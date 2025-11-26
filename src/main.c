@@ -22,10 +22,12 @@ int	main(int argc, char **argv)
 	if (init_mlx(&data) != EXIT_SUCCESS)
 		return (EXIT_FAILURE);
 	data.fractal = argv[1];
-	if (parse_julia_params(argc, argv, &data) != EXIT_SUCCESS)
+	if (parse_julia_params(argc, argv, &data) != EXIT_SUCCESS
+		|| parse_mandelbrot_params(argc, argv, &data) != EXIT_SUCCESS)
+	{
+		close_mlx(&data);
 		return (EXIT_FAILURE);
-	if (parse_mandelbrot_params(argc, argv, &data) != EXIT_SUCCESS)
-		return (EXIT_FAILURE);
+	}
 	init_data(&data);
 	setup_hooks(&data);
 	mlx_loop(data.mlx);
